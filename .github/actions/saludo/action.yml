@@ -1,0 +1,13 @@
+name: Saludo
+description: Escribe un saludo en el registro
+inputs:
+  persona:
+    description: Nombre para el saludo
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PERSONA: ${{ inputs.persona }}
+      run: echo "Hola, $PERSONA"
