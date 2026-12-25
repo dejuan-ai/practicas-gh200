@@ -19,6 +19,7 @@ jobs:
         env:
           DESTINO: ${{ inputs.entorno }}
         run: |
-          test "$DESTINO" = "pruebas"
           echo "Destino elegido = $DESTINO"
+          test "$DESTINO" = "pruebas"
+          
           
