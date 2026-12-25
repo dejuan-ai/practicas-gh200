@@ -1,0 +1,23 @@
+name: Comprobar entorno
+
+on:
+  workflow_dispatch:
+    inputs:
+      entorno:
+        description: Entorno de destino
+        required: true
+        type: choice
+        options: [pruebas, produccion]
+
+permissions: {}
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar destino
+        env:
+          DESTINO: ${{ inputs.entorno }}
+        run: |
+          echo "Destino elegido = $DESTINO"
+          test "$DESTINO" = "pruebas"
