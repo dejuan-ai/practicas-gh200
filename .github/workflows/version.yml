@@ -1,0 +1,25 @@
+name: Pasar una version
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.calcular.outputs.valor }}
+    steps:
+      - id: calcular
+        run: echo "valor=v1.2.3" >> "$GITHUB_OUTPUT"
+
+  verificar:
+    needs: generar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar version
+        env:
+          VERSION: ${{ needs.generar.outputs.version }}
+        run: |
+          test "$VERSION" = "v1.2.3"
+          echo "Version $VERSION" >> "$GITHUB_STEP_SUMMARY"
