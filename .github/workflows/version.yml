@@ -11,7 +11,7 @@ jobs:
       version: ${{ steps.calcular.outputs.valor }}
     steps:
       - id: calcular
-        run: echo "valor=v1.2.3" >> "$GITHUB_OUTPUT"
+        run: echo "valor=v1.2.4" >> "$GITHUB_OUTPUT"
 
   verificar:
     needs: generar
