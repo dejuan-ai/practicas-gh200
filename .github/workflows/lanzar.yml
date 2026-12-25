@@ -1,0 +1,11 @@
+name: Lanzar proceso
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  llamada:
+    uses: ./.github/workflows/proceso.yml
+    with:
+      proyecto: Racing
