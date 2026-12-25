@@ -1,0 +1,27 @@
+name: Proceso comun
+
+on:
+  workflow_call:
+    inputs:
+      proyecto:
+        description: Nombre del proyecto
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PROYECTO: ${{ inputs.proyecto }}
+        run: echo "Compilando $PROYECTO"
+
+  probar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PROYECTO: ${{ inputs.proyecto }}
+        run: echo "Probando $PROYECTO"
