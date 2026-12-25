@@ -1,0 +1,26 @@
+name: Matriz de pruebas
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        modo: [rapido, completo]
+        motor: [a, b, c]
+        exclude:
+          - modo: rapido
+            motor: c
+    steps:
+      - name: Comprobar combinacion
+        env:
+          MODO: ${{ matrix.modo }}
+          MOTOR: ${{ matrix.motor }}
+        run: |
+          echo "$MODO / $MOTOR"
+          test "$MODO-$MOTOR" != "completo-b"
