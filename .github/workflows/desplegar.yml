@@ -1,0 +1,22 @@
+name: Despliegue con aprobacion
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CIUDAD: ${{ vars.CIUDAD }}
+        run: echo "Probando en $CIUDAD"
+
+  desplegar:
+    needs: probar
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - env:
+          CIUDAD: ${{ vars.CIUDAD }}
+        run: echo "Desplegando en $CIUDAD"
