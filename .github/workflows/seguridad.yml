@@ -1,0 +1,42 @@
+name: Seguridad
+
+on:
+  workflow_dispatch:
+    inputs:
+      titulo:
+        description: Escribe un titulo
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  entradas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Version peligrosa
+        run: echo "Titulo ${{ inputs.titulo }}"
+
+      - name: Version segura
+        env:
+          TITULO: ${{ inputs.titulo }}
+        run: echo "Titulo $TITULO"
+
+  sin-permiso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crear incidencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Prueba sin permiso" --body "Practica 9"
+
+  con-permiso:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Crear incidencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Prueba con permiso" --body "Practica 9"
