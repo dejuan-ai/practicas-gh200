@@ -1,0 +1,15 @@
+name: Probar turnos
+
+on: workflow_dispatch
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  esperar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60
