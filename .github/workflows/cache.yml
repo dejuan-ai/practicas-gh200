@@ -20,7 +20,7 @@ jobs:
         run: |
           sleep 20
           mkdir -p datos
-          echo "Texto nuevo" > datos/lista.txt
+          echo "Texto nuevo nuevo" > datos/lista.txt
 
       - name: Usar datos
         run: cat datos/lista.txt
