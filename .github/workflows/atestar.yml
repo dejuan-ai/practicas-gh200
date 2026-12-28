@@ -1,0 +1,50 @@
+name: Atestar archivo
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Crear programa
+        run: echo "Programa de la ejecucion $GITHUB_RUN_ID" > programa.txt
+
+      - name: Firmar su origen
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: programa.txt
+
+      - name: Guardar programa
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: programa
+          path: programa.txt
+
+  verificar:
+    needs: crear
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      attestations: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Descargar programa
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: programa
+
+      - name: Verificar original
+        run: gh attestation verify programa.txt --repo "$GITHUB_REPOSITORY"
+
+      - name: Alterar una linea
+        run: echo "Cambio sospechoso" >> programa.txt
+
+      - name: Verificar alterado
+        run: gh attestation verify programa.txt --repo "$GITHUB_REPOSITORY"
