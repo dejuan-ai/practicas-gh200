@@ -1,0 +1,22 @@
+name: Anclas
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  primero:
+    runs-on: ubuntu-latest
+    env: &datos
+      EQUIPO: Racing
+      CIUDAD: Santander
+    steps:
+      - &saludo
+        name: Saludar
+        run: echo "$EQUIPO de $CIUDAD"
+
+  segundo:
+    runs-on: ubuntu-latest
+    env: *datos
+    steps:
+      - *saludo
