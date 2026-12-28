@@ -17,9 +17,6 @@ jobs:
 
   segundo:
     runs-on: ubuntu-latest
-    # env: *datos
-    env:
-      <<: *datos
-      CIUDAD: Torrelavega
+    env: *datos
     steps:
       - *saludo
